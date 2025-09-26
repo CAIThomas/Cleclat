@@ -1,33 +1,38 @@
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.orm import relationship
+from datetime import datetime
+from werkzeug.security import generate_password_hash, check_password_hash
 
 db = SQLAlchemy()
 
-class StudentBook(db.Model):
+class User(db.Model):
+    __tablename__ = 'user'
+    
     id = db.Column(db.Integer, primary_key=True)
-    student_id = db.Column(db.Integer, db.ForeignKey('student.id'), nullable=False)
-    book_id = db.Column(db.Integer, db.ForeignKey('book.id'), nullable=False)
-    borrow_date = db.Column(db.DateTime, nullable=False)
-    return_date = db.Column(db.DateTime)
+    username = db.Column(db.String(128), unique=True, nullable=False)
+    email = db.Column(db.String(128), unique=True, nullable=False)
+    password_hash = db.Column(db.String(256), nullable=False)  # <-- augmenter à 256
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    student = relationship("Student", back_populates="student_books")
-    book = relationship("Book", back_populates="student_books")
 
-class Book(db.Model):
+    # Relation avec les appartements
+    apartments = db.relationship('Apartment', backref='owner', lazy=True)
+
+    # Méthode pour définir le mot de passe
+    def set_password(self, password):
+        self.password_hash = generate_password_hash(password)
+    
+    # Méthode pour vérifier le mot de passe
+    def check_password(self, password):
+        return check_password_hash(self.password_hash, password)
+
+class Apartment(db.Model):
+    __tablename__ = 'apartment'
+    
     id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(100), nullable=False)
-    author = db.Column(db.String(100), nullable=False)
-    published_at = db.Column(db.DateTime)
+    title = db.Column(db.String(150), nullable=False)
+    description = db.Column(db.Text, nullable=True)
+    price = db.Column(db.Float, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    student_books = relationship("StudentBook", back_populates="book", cascade="all, delete-orphan")
-    borrowers = relationship("Student", secondary="student_book", viewonly=True)
-
-class Student(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    email = db.Column(db.String(100), nullable=False, unique=True)
-    first_name = db.Column(db.String(100), nullable=False)
-    last_name = db.Column(db.String(100), nullable=False)
-    birth_date = db.Column(db.DateTime)
-
-    student_books = relationship("StudentBook", back_populates="student", cascade="all, delete-orphan")
-    borrowed_books = relationship("Book", secondary="student_book", viewonly=True)
+    # Clé étrangère vers User
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)

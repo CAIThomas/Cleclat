@@ -2,12 +2,12 @@ services:
 
   db:
     image: postgres:16-alpine
-    container_name: esme_db
+    container_name: cleclat
     restart: unless-stopped
     environment:
       POSTGRES_USER: myuser
       POSTGRES_PASSWORD: mot_de_passe
-      POSTGRES_DB: esme_inge
+      POSTGRES_DB: cleclat_db
     ports:
       - "5432:5432"
     volumes:
@@ -22,13 +22,13 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: esme_backend
+    container_name: cleclat_backend
     restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://myuser:mot_de_passe@db:5432/esme_inge
+      DATABASE_URL: postgresql://myuser:mot_de_passe@db:5432/cleclat_db
     ports:
       - "5009:5000"
     volumes:
@@ -44,7 +44,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: esme_frontend
+    container_name: cleclat_frontend
     restart: unless-stopped
     depends_on:
       backend:

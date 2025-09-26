@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleclat - Accueil</title>
+  <style>
+    .home-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f9f9f9;
+    }
+
+    .home-header {
+      margin-top: 50px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .home-logo {
+      width: 160px;
+      height: auto;
+    }
+
+    .home-buttons {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 250px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      color: white;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.25s;
+    }
+
+    .btn-login {
+      background-color: #007bff;
+    }
+
+    .btn-login:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-register {
+      background-color: #28a745;
+    }
+
+    .btn-register:hover {
+      background-color: #1e7e34;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="home-container">
+    <!-- Logo -->
+    <div class="home-header">
+      <img src="logo.png" alt="Cleclat Logo" class="home-logo">
+    </div>
+
+    <!-- Boutons -->
+    <div class="home-buttons">
+      <a href="login.html" class="btn btn-login">Se connecter</a>
+      <a href="register.html" class="btn btn-register">S'inscrire</a>
+    </div>
+  </div>
+
+</body>
+</html>

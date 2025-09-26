@@ -2,7 +2,7 @@
 services:
   db_esme:
     image: postgres:13
-    container_name: db_esme
+    container_name: cleclat
     restart: always
     environment:
       POSTGRES_USER: myuser
